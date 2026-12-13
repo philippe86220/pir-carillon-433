@@ -7,6 +7,8 @@
 
 ![Montage](images/montage.JPG)
 
+> Ce montage fait partie de mes premiers projets, je le conserve ici pour garder une trace du code et du câblage.
+
 ## But du projet
 
 Ce montage **avertit d'un mouvement en faisant sonner un carillon sans fil du commerce**.
