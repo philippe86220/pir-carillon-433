@@ -39,7 +39,7 @@ Le carillon connaît déjà le code de son bouton : aucun appairage n'est néces
 
 ### À l'intérieur du bouton d'origine
 
-![Circuit du bouton-émetteur TECKNET](emetteur-tecknet.jpg)
+![Circuit du bouton-émetteur TECKNET](images/emetteur-tecknet.jpg)
 
 Le circuit du bouton (marqué **33TX V1.0**) est construit autour d'un **CMOSTEK CMT2150A** (U1). Ce composant réunit dans une seule puce un émetteur OOK de 240 à 480 MHz et un **encodeur compatible 1527** (le format de l'EV1527), réglé ici sur 433,92 MHz grâce au quartz de 26 MHz (Y1). L'antenne est le ressort doré visible à gauche.
 
