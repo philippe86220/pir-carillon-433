@@ -286,7 +286,7 @@ Une trame dure environ 96 TE + 1 TE + 31 TE = **128 TE ≈ 61 ms**. Les 60 rép�
 
 ### 5.1 Schéma
 
-![Schéma du détecteur de mouvement](schema.png)
+![Schéma du détecteur de mouvement](schema/schema.png)
 
 ### 5.2 Nomenclature
 
