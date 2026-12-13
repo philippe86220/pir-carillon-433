@@ -1,3 +1,8 @@
+![Arduino](https://img.shields.io/badge/Arduino-008184.svg?logo=arduino)
+![Arduino IDE 1.8.19](https://img.shields.io/badge/IDE%20Arduino-1.8.19-00878F)
+![328p](https://img.shields.io/badge/328p-FFFF00)
+![MIT License](https://img.shields.io/badge/MIT%20License-FFFFFF)
+
 # Détecteur de mouvement qui fait sonner un carillon sans fil 433 MHz
 
 ![Montage](images/montage.JPG)
