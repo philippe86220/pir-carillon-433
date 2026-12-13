@@ -1,5 +1,7 @@
 # Détecteur de mouvement qui fait sonner un carillon sans fil 433 MHz
 
+![Montage final](images/montage.jpg)
+
 ## But du projet
 
 Ce montage **avertit d'un mouvement en faisant sonner un carillon sans fil du commerce**.
