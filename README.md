@@ -374,7 +374,7 @@ Sur la capture C (bouton SilverCrest d'origine), le TE est si court que le silen
 2. le silence dépasse **100 ms**, quoi qu'il arrive ;
 3. le bloc atteint **1200 impulsions** : la coupure est forcée.
 
-![Règle de fin de bloc de rtl_433](images\diagramme_decoupage.png)
+![Règle de fin de bloc de rtl_433](images/diagramme_decoupage.png)
 
 *Règle de fin de bloc appliquée à chaque silence (cas 1 et 2). Le cas 3 ne dépend pas du silence mais du nombre d'impulsions : il s'y ajoute indépendamment.*
 
