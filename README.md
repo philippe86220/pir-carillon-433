@@ -1,3 +1,4 @@
+![Debian 13 Trixie](https://img.shields.io/badge/Debian-13%20Trixie-A81D33?logo=debian&logoColor=white)
 ![Arduino](https://img.shields.io/badge/Arduino-008184.svg?logo=arduino)
 ![Arduino IDE 1.8.19](https://img.shields.io/badge/IDE%20Arduino-1.8.19-00878F)
 ![328p](https://img.shields.io/badge/328p-FFFF00)
