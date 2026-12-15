@@ -709,7 +709,7 @@ for (uint8_t k = 0; k < 31; k++) delayMicroseconds(s.te);   // GT = 31 × TE
 
 ### 7.1 Le principe
 
-Le montage fonctionne sur batterie et passe 99,9 % de son temps à attendre un mouvement. Un 328P actif à 8 MHz consomme quelques mA. En **mode power-down**, sa consommation descend à **moins d'un µA**, plus environ 20 µA si le détecteur de sous-tension (BOD) reste actif.
+Le montage fonctionne sur batterie et passe l'essentiel de son temps à attendre un mouvement. Un 328P actif à 8 MHz consomme quelques mA. En **mode power-down**, sa consommation descend à **moins d'un µA**, plus environ 20 µA si le détecteur de sous-tension (BOD) reste actif.
 
 En power-down :
 
