@@ -4,6 +4,8 @@
 ![328p](https://img.shields.io/badge/328p-FFFF00)
 ![MIT License](https://img.shields.io/badge/MIT%20License-FFFFFF)
 
+[English version](README.md)
+
 # Détecteur de mouvement qui fait sonner un carillon sans fil 433 MHz
 
 ![Montage](images/montage.JPG)
