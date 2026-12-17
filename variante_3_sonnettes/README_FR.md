@@ -1,3 +1,5 @@
+[🇬🇧 English version](README.md)
+
 
 # 3 sonnettes : alerte PIR vers 3 carillons sans fil 433 MHz
 
