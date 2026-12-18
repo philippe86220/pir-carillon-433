@@ -317,7 +317,6 @@ A protocol using different bit encoding or frame organization may require change
 - **Number of repetitions:** reducing the frame count too far degrades reception reliability. The selected values for SilverCrest and TECKNET were validated during tests. For McKenzie, the program uses the values observed on the original button, with an estimate for the second burst.
 - **Earlier McKenzie tests:** with position 1 repeated and reduced frame counts (6 + 4, then 12 + 6), results were inconsistent. These tests do not distinguish the effect of the frame count from the effect of repeating the same code.
 - **Latency:** with the current parameters, TECKNET transmission begins about 3.7 s after motion detection, and Sentinel transmission about 5.5 s after detection. A complete sequence nominally lasts 7.64 s, excluding the 5 s pause.
-- **Sentinel:** the parameters are derived from the RTL-SDR capture; 60 repetitions and TE = 322 µs are reproduction choices. Code stability across separate presses and successful chime operation with these parameters remain to be confirmed experimentally.
 
 ## Conclusion
 
