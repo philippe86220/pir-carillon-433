@@ -56,7 +56,7 @@ Une salve est une succession de trames identiques.
 | Temps élémentaire T | 317 µs, puis 498 µs | 207 µs | 476 µs | ≈ 321,5 µs (322 µs dans le programme) |
 | Synchronisation HIGH | 3T, puis 1T | 1T | 1T | 500 µs |
 | Synchronisation LOW | 10T, puis 14T | 31T | 31T | 3 820 µs |
-| Code à chaque appui | Cycle de 4 positions | Fixe | Fixe | À confirmer sur plusieurs appuis |
+| Code à chaque appui | Cycle de 4 positions | Fixe | Fixe | Fixe |
 | Protocole | Salve 1 de type EV1527 ; salve 2 non identifiée | Compatible EV1527 | Compatible EV1527 | Non identifié ; synchro différente de l'EV1527 classique |
 
 Cette comparaison met en évidence trois notions distinctes :
