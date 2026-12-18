@@ -2,12 +2,10 @@
 //  Émetteur 433 MHz déclenché par détecteur PIR
 //  Fait sonner 3 carillons sans fil (codage OOK 1T/3T)
 //
-//  Ordre d'émission : de la plus courte à la plus longue,
-//  pour que la dernière sonnette démarre le plus tôt possible.
-//
-//  - McKenzie    : 2 salves enchaînées                    (≈ 0,85 s)
-//        salve 1 : 24 bits, T = 317 µs, synchro 3T + 10T
-//        salve 2 : 32 bits, T = 498 µs, synchro 1T + 14T
+//  Ordre d'émission :
+//  - McKenzie    : 2 salves enchaînées, cycle de 4 positions (≈ 2,84 s)
+//        salve 1 : 24 bits, T = 317 µs, synchro 3T + 10T, 43 trames
+//        salve 2 : 32 bits, T = 498 µs, synchro 1T + 14T, 19 trames
 //  - SilverCrest : 24 bits, T = 207 µs, synchro 1T + 31T   (≈ 0,80 s)
 //  - TECKNET     : 24 bits, T = 476 µs, synchro 1T + 31T   (≈ 1,83 s)
 //
@@ -50,16 +48,31 @@ struct Sonnette {
   uint8_t      nbTrames;
 };
 
-// --- McKenzie (bouton principal, position 1 du cycle) -------
-//  Cycle complet observé :
-//    24 bits : 0x1541DA  0x15B18E  0x177246  0x1FD23A
-//    32 bits : 0x305B85D3 (positions 1 et 3)
-//              0x48C7D593 (positions 2 et 4)
-//  On rejoue toujours la position 1 (acceptée par le récepteur).
-const Trame trMckenzie[] = {
-  { 0x1541DAUL,   24, 317, 3, 10, 12 },  // salve 1  (≈ 0,41 s)
-  { 0x305B85D3UL, 32, 498, 1, 14,  6 },  // salve 2  (≈ 0,43 s)
+// --- McKenzie : cycle tournant des 4 positions --------------
+//  Comme le bouton d'origine, on passe à la position suivante
+//  à chaque alerte (cycle vérifié par capture de 8 appuis) :
+//
+//    position   24 bits (ID EV1527 + commande)   32 bits
+//       1         0x1541DA                       0x305B85D3
+//       2         0x15B18E                       0x48C7D593
+//       3         0x177246                       0x305B85D3
+//       4         0x1FD23A                       0x48C7D593
+const uint32_t mckCode24[4] = { 0x1541DAUL, 0x15B18EUL, 0x177246UL, 0x1FD23AUL };
+const uint32_t mckCode32[2] = { 0x305B85D3UL, 0x48C7D593UL };   // positions impaires / paires
+
+Trame trMckenzie[] = {                   // non const : les codes changent
+  { 0x1541DAUL,   24, 317, 3, 10, 43 },  // salve 1  (≈ 1,49 s)
+  { 0x305B85D3UL, 32, 498, 1, 14, 19 },  // salve 2  (≈ 1,35 s)
 };
+
+uint8_t mckPos = 0;                      // 0..3 = positions 1..4
+
+// Charge la position courante dans trMckenzie puis avance le cycle
+void avancerMckenzie() {
+  trMckenzie[0].code = mckCode24[mckPos];
+  trMckenzie[1].code = mckCode32[mckPos & 1];
+  mckPos = (mckPos + 1) & 3;             // 0,1,2,3,0,1…
+}
 
 // --- SilverCrest --------------------------------------------
 const Trame trSilvercrest[] = {
@@ -71,7 +84,7 @@ const Trame trTecknet[] = {
   { 0x5EAD22UL, 24, 476, 1, 31, 30 },
 };
 
-// Ordre d'émission : de la plus courte à la plus longue
+// Ordre d'émission
 const Sonnette sonnettes[] = {
   { "McKenzie",    trMckenzie,    sizeof(trMckenzie)    / sizeof(Trame) },
   { "SilverCrest", trSilvercrest, sizeof(trSilvercrest) / sizeof(Trame) },
@@ -171,6 +184,7 @@ void setup() {
 // ------------------------------------------------------------
 void loop() {
   if (digitalRead(PIR_PIN) == HIGH) {     // mouvement : on avertit
+    avancerMckenzie();                    // position suivante du cycle
     for (uint8_t n = 0; n < NB_SONNETTES; n++) {
       envoyerSonnette(sonnettes[n]);
     }
@@ -178,4 +192,4 @@ void loop() {
   } else {
     entrerEnSommeil();                    // aucun mouvement : on dort
   }
-}
+} 
