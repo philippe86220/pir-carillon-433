@@ -148,7 +148,7 @@ During early tests, the program always repeated position 1. The chime rang on th
 
 The receiver's exact mechanism has not been established. One hypothesis is that it ignores a code identical to the previous one. Tests showed that both the 24-bit and 32-bit bursts are required to trigger the McKenzie chime. The specific role of each remains to be determined.
 
-This four-position cycle is not sufficient to establish the existence of a security mechanism such as a *rolling code*.
+The doorbell button uses a repeating cycle of four predetermined code combinations. This is not a `rolling-code` mechanism.
 
 ## Analysis of the SCS Sentinel
 
