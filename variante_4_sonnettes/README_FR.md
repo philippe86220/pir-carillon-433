@@ -319,7 +319,7 @@ Un protocole utilisant un autre codage des bits ou une autre organisation des tr
 - **Essais antérieurs de la McKenzie :** avec la position 1 répétée et un nombre de trames réduit (6 + 4, puis 12 + 6), les résultats étaient irréguliers. Ces essais ne permettent pas de distinguer l'effet du nombre de trames de celui de la répétition d'un même code.
 - **Latence :** avec les valeurs actuelles, la TECKNET commence à être émise environ 3,7 s après la détection et la Sentinel environ 5,5 s après celle-ci. Une séquence complète dure nominalement 7,64 s, hors pause de 5 s.
 
-- **Sentinel :** les paramètres proviennent de la capture RTL-SDR ; les 60 répétitions et le TE de 322 µs sont des choix de reproduction. La stabilité entre appuis indépendants et le fonctionnement du carillon avec ces paramètres restent à confirmer expérimentalement.
+
 
 ## Conclusion
 
