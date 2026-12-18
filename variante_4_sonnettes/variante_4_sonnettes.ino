@@ -57,7 +57,7 @@ struct Sonnette {
   uint8_t      nbTrames;
 };
 
-// --- McKenzie : cycle tournant des 4 positions --------------
+// --- McKenzie : cycle répétitif de 4 positions --------------
 //  Comme le bouton d'origine, on passe à la position suivante
 //  à chaque alerte (cycle vérifié par capture de 8 appuis) :
 //
