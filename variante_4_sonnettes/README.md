@@ -55,7 +55,7 @@ A burst is a sequence of identical frames.
 | Elementary time T | 317 µs, then 498 µs | 207 µs | 476 µs | ≈ 321.5 µs (322 µs in the program) |
 | Synchronization HIGH | 3T, then 1T | 1T | 1T | 500 µs |
 | Synchronization LOW | 10T, then 14T | 31T | 31T | 3,820 µs |
-| Code between button presses | Four-position cycle | Fixed | Fixed | To be confirmed across independent presses |
+| Code between button presses | Four-position cycle | Fixed | Fixed | Fixed |
 | Protocol | Burst 1: EV1527-like; burst 2: unidentified | EV1527-compatible | EV1527-compatible | Unidentified; synchronization differs from standard EV1527 |
 
 This comparison highlights three distinct concepts:
