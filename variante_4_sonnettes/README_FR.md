@@ -149,7 +149,7 @@ Lors des premiers essais, le programme répétait toujours la position 1. Le car
 
 Le mécanisme exact du récepteur n'a pas été établi. Une hypothèse est qu'il ignore un code identique au précédent. Les essais ont montré que les deux salves, de 24 et de 32 bits, sont nécessaires au déclenchement du carillon McKenzie. Le rôle respectif de chacune d'elles reste cependant à déterminer.
 
-Ce cycle de quatre positions ne suffit pas à caractériser un mécanisme de sécurité de type *rolling code*.
+Le bouton utilise un cycle répétitif de quatre combinaisons de codes prédéterminées. Il ne s'agit pas d'un mécanisme de type `rolling code`.
 
 ## Analyse de la SCS Sentinel
 
